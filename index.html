@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IGUAZU FIGH</title>
+  <style>
+    body { background:#0b0b0b; color:#fff; font-family:Arial; margin:0 }
+    header { background:#000; padding:20px; text-align:center }
+    section { padding:40px; max-width:900px; margin:auto }
+    .box { background:#151515; padding:25px; border-radius:10px; margin-top:20px }
+    .alert { background:#8b0000; padding:20px; border-radius:10px; text-align:center }
+    .contact { font-size:1.2rem; color:#00ff99; text-align:center }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>IGUAZU FIGH</h1>
+  <p>Eventos de combate en vivo</p>
+  <div style='text-align:center; padding:20px; background:#111'>
+    <h2>⏳ Próximo Evento</h2>
+    <p id='countdown' style='font-size:1.5rem; color:#00ff99'></p>
+  </div>
+
+  <script>
+    const eventDate = new Date('2025-03-30T21:00:00').getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = eventDate - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '🔥 EVENTO EN VIVO 🔥';
+        return;
+      }
+      const d = Math.floor(diff / (1000*60*60*24));
+      const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+      const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+      const s = Math.floor((diff % (1000*60)) / 1000);
+      document.getElementById('countdown').innerHTML =
+        d + ' días ' + h + ' hs ' + m + ' min ' + s + ' seg';
+    }, 1000);
+  </script>
+</header>
+
+<section>
+  <h2>🎟️ Venta de Entradas</h2>
+
+  <div class="alert">
+    <h3>⚠️ IMPORTANTE</h3>
+    <p style="font-size:1.2rem;">
+      Las entradas se venden <strong>ÚNICAMENTE EN EFECTIVO</strong>
+    </p>
+  </div>
+
+  <div class="box">
+    <h3>📍 Puntos de venta</h3>
+    <p>• En puerta el día del evento</p>
+    <p>• Vendedores autorizados</p>
+    <p>• Contacto directo con la organización</p>
+  </div>
+
+  <div class="box">
+    <h3>📞 Ventas y Reservas</h3>
+    <p class="contact">📱 3757 524001</p>
+    <p>Comunicate para reservar tu entrada</p>
+  </div>
+  <div class='box'>
+    <h2>🔥 Cartelera</h2>
+    <p>🥊 Pelea Estelar: FIGHTER A vs FIGHTER B</p>
+    <p>🥊 Co-Estelar: FIGHTER C vs FIGHTER D</p>
+    <p>🥊 MMA / Box / Kickboxing</p>
+    <p>🕘 Apertura de puertas: 21:00 hs</p>
+  </div>
+  <div class='box'>
+    <h2>🔥 Cartelera Oficial</h2>
+    <p>🥊 Pelea Estelar: Próximamente</p>
+    <p>🥊 Co-Estelar: Próximamente</p>
+    <p>🥊 Modalidades: Boxeo / MMA / Kickboxing</p>
+    <p>🕘 Apertura de puertas: 21:00 hs</p>
+    <p>📍 Evento exclusivo IGUAZU FIGH</p>
+  </div>
+</section>
+
+<footer style="background:#000; padding:20px; text-align:center; color:#aaa">
+  © 2025 IGUAZU FIGH – Entradas en efectivo
+</footer>
+
+</body>
+</html>
